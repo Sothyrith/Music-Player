@@ -13,15 +13,25 @@ public class Main {
     static Scanner input = new Scanner(System.in);
     public static void main(String[] args) {
         String chooseASong = chooseASong();
-        String filePath = "src\\" + chooseASong + ".wav";
-        String lyricsPath = "src\\" + chooseASong + ".txt";
+        String filePath = "src\\song_wav\\" + chooseASong + ".wav";
+        String lyricsPath = "src\\song_txt\\" + chooseASong + ".txt";
         playMusic(filePath, lyricsPath);
     }
 
     public static String chooseASong() {
         int songIndex;
         String[] songList = {
-                "Arc North ft. Krista Marina - Meant To Be [Official Video]"
+                "Arc North ft. Krista Marina - Meant To Be [Official Video]",
+                "Taylor Swift - Love Story",
+                "Taylor Swift - Cruel Summer",
+                "VannDa - Time To Rise feat. Master Kong Nay",
+                "Tyler, The Creator - Sugar On My Tongue",
+                "Coldplay - Yellow",
+                "ROSÉ & Bruno Mars - APT",
+                "Bruno Mars - The Lazy Song",
+                "Post Malone - Congratulations",
+                "Nevada (feat. Cozi Zuehlsdorff)"
+
         };
 
         System.out.println("Available Songs:");
