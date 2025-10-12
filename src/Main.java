@@ -11,6 +11,8 @@ import java.util.regex.Pattern;
 
 public class Main {
     static Scanner input = new Scanner(System.in);
+    static volatile boolean stopLyrics = false; // interrupt flag
+
     public static void main(String[] args) {
         String chooseASong = chooseASong();
         String filePath = "src\\song_wav\\" + chooseASong + ".wav";
@@ -69,13 +71,21 @@ public class Main {
 
                 switch (response.toLowerCase()) {
                     case "p":
-                        clip.stop();
+                        stopLyrics = false;
                         clip.setMicrosecondPosition(0);
                         clip.start();
+                        interruptSong(clip);
                         printLyrics(lyricsLocation);
+
+                        while (clip.isRunning()) {
+                            try {
+                                Thread.sleep(100);
+                            } catch (InterruptedException e) {
+                                e.printStackTrace();
+                            }
+                        }
                         break;
                     case "s":
-                        clip.stop();
                         System.out.println();
                         main(null);
                         break;
@@ -101,7 +111,7 @@ public class Main {
             List<Long> times = new ArrayList<>();
             List<String> texts = new ArrayList<>();
 
-            Pattern pattern = Pattern.compile("\\[(\\d+):(\\d+\\.\\d+)\\](.*)");
+            Pattern pattern = Pattern.compile("\\[(\\d+):(\\d+\\.\\d+)](.*)");
 
             // Read file and store timestamps + text
             while ((line = reader.readLine()) != null) {
@@ -109,7 +119,7 @@ public class Main {
                 if (matcher.matches()) {
                     int minutes = Integer.parseInt(matcher.group(1));
                     double seconds = Double.parseDouble(matcher.group(2));
-                    long timeInMillis = (long)((minutes * 60 + seconds) * 1000);
+                    long timeInMillis = (long)((minutes * 60L + seconds) * 1000);
                     String text = matcher.group(3).trim();
 
                     times.add(timeInMillis);
@@ -121,6 +131,7 @@ public class Main {
             // Print lyrics based on timestamps
             long startTime = System.currentTimeMillis();
             for (int i = 0; i < texts.size(); i++) {
+                if (stopLyrics) break;
                 long now = System.currentTimeMillis();
                 long waitTime = times.get(i) - (now - startTime);
                 if (waitTime > 0) Thread.sleep(waitTime);
@@ -130,5 +141,18 @@ public class Main {
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    public static void interruptSong(Clip clip) {
+        new Thread(() -> {
+            System.out.println("\n***Press \"Enter\" to stop playing the song***\n");
+            try {
+                input.nextLine();
+                stopLyrics = true;
+                clip.stop();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }).start();
     }
 }
