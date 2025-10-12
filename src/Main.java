@@ -21,7 +21,7 @@ public class Main {
     public static String chooseASong() {
         int songIndex;
         String[] songList = {
-                "Arc North ft. Krista Marina - Meant To Be [Official Video]",
+                "Arc North ft. Krista Marina - Meant To Be",
                 "Taylor Swift - Love Story",
                 "Taylor Swift - Cruel Summer",
                 "VannDa - Time To Rise feat. Master Kong Nay",
@@ -31,7 +31,6 @@ public class Main {
                 "Bruno Mars - The Lazy Song",
                 "Post Malone - Congratulations",
                 "Nevada (feat. Cozi Zuehlsdorff)"
-
         };
 
         System.out.println("Available Songs:");
