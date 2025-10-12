@@ -69,11 +69,13 @@ public class Main {
 
                 switch (response.toLowerCase()) {
                     case "p":
+                        clip.stop();
                         clip.setMicrosecondPosition(0);
                         clip.start();
                         printLyrics(lyricsLocation);
                         break;
                     case "s":
+                        clip.stop();
                         System.out.println();
                         main(null);
                         break;
